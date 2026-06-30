@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brandon School Division</title>
+
+  <!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║   BRANDON SCHOOL DIVISION — bsd.ca Recreation           ║
+  ║   Teaching Edition: Every section is explained!          ║
+  ║                                                          ║
+  ║   This file has THREE parts:                             ║
+  ║   1. <style>  — CSS  (how things LOOK)                   ║
+  ║   2. <body>   — HTML (what things ARE)                   ║
+  ║   3. <script> — JS   (how things MOVE / WORK)            ║
+  ╚══════════════════════════════════════════════════════════╝
+  -->
+
+  <!-- Google Font: Roboto — this loads a nice font from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       RESET — Remove browser's default spacing on everything
+       ========================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #f2f3f5;
+      color: #222;
+    }
+
+    /* ==========================================================
+       🔵 BSD COLOR PALETTE (same colors as the real website!)
+         --blue       : dark navy used in header and titles
+         --gold       : yellow/gold used for highlights
+         --light-blue : used for hover effects
+       ========================================================== */
+    :root {
+      --blue:       #003087;
+      --dark-blue:  #001f5c;
+      --gold:       #f5a800;
+      --light-gray: #f2f3f5;
+      --white:      #ffffff;
+      --text-dark:  #1a1a1a;
+      --text-mid:   #555;
+    }
+
+    /* ==========================================================
+       🟡 TOP UTILITY BAR
+       The very thin bar at the top of the real bsd.ca site.
+       It has small links like "Staff", "PowerSchool", etc.
+       ========================================================== */
+    .utility-bar {
+      background-color: var(--dark-blue);
+      color: #ccc;
+      font-size: 12px;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: flex-end; /* push links to the RIGHT */
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .utility-bar a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .utility-bar a:hover {
+      color: var(--gold);
+    }
+
+    /* separator | between links */
+    .utility-bar span.sep {
+      color: #555;
+    }
+
+    /* ==========================================================
+       🔷 MAIN HEADER
+       Contains the BSD logo, school name, and search bar.
+       ========================================================== */
+    header {
+      background-color: var(--blue);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo + School Name side by side */
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* The BSD logo image */
+    .header-brand img {
+      height: 64px;
+      width: auto;
+    }
+
+    /* School name text */
+    .brand-text h1 {
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Search bar in the header */
+    .header-search {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .header-search input {
+      padding: 8px 14px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+      width: 220px;
+    }
+
+    .header-search button {
+      background-color: var(--gold);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Hamburger menu button (shows on small screens) */
+    #hamburger {
+      display: none;
+      background: none;
+      border: 2px solid white;
+      color: white;
+      padding: 6px 12px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================
+       🔷 NAVIGATION BAR
+       Horizontal list of main site sections.
+       ========================================================== */
+    nav {
+      background-color: #002060;
+      position: relative;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0 12px;
+    }
+
+    nav ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 15px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: var(--gold);
+      color: var(--dark-blue);
+    }
+
+    /* On small screens, the nav collapses */
+    #nav-menu {
+      display: flex;
+    }
+
+    /* ==========================================================
+       🖼️ HERO SLIDESHOW
+       Big banner with rotating images and text.
+       ========================================================== */
+    .hero-wrapper {
+      position: relative;
+      background: #001540;
+    }
+
+    /* Each slide is hidden by default */
+    .slide {
+      display: none;
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    /* Only the "active" slide shows */
+    .slide.active {
+      display: block;
+    }
+
+    /* The background image fills the whole slide */
+    .slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;       /* crops nicely to fill the box */
+      object-position: center;
+      filter: brightness(0.55);/* darkens the image so text is readable */
+    }
+
+    /* Text overlay on top of the image */
+    .slide-overlay {
+      position: absolute; /* placed ON TOP of the image */
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 48px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+    }
+
+    .slide-overlay h2 {
+      color: white;
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      max-width: 700px;
+    }
+
+    .slide-overlay p {
+      color: #e8e8e8;
+      font-size: 15px;
+      margin-bottom: 16px;
+      max-width: 600px;
+    }
+
+    .slide-overlay a {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--dark-blue);
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .slide-overlay a:hover {
+      background: white;
+    }
+
+    /* Arrow buttons on left/right of slideshow */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      font-size: 28px;
+      padding: 12px 18px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 4px;
+    }
+
+    .slide-arrow:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+    }
+
+    #prev-btn { left: 12px; }
+    #next-btn { right: 12px; }
+
+    /* Dot indicators below slideshow */
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      background: var(--dark-blue);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #555;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+    }
+
+    /* ==========================================================
+       ⚡ QUICK LINKS ROW
+       Row of icon-buttons linking to popular sections.
+       ========================================================== */
+    .quick-links {
+      background: var(--blue);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 2px;
+    }
+
+    .ql-item {
+      background: rgba(255,255,255,0.07);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 140px;
+      max-width: 200px;
+      text-align: center;
+      transition: background 0.2s;
+      text-decoration: none;
+      gap: 8px;
+    }
+
+    .ql-item:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+    }
+
+    .ql-item .icon {
+      font-size: 28px;
+    }
+
+    .ql-item span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    /* ==========================================================
+       📰 MAIN CONTENT AREA
+       Two columns: news cards on left, events sidebar on right.
+       ========================================================== */
+    .main-content {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      display: grid;
+      /* 
+        grid-template-columns creates TWO columns:
+        - left column (news): takes up 2/3 of space
+        - right column (events): takes up 1/3
+      */
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+    }
+
+    /* --- NEWS SECTION TITLE --- */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--blue);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* --- NEWS CARDS --- */
+    /* The grid of news item cards */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* two equal columns */
+      gap: 20px;
+    }
+
+    /* One news card */
+    .news-card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden; /* keeps image corners rounded */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+    }
+
+    /* Card image */
+    .news-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    /* Card text body */
+    .news-card-body {
+      padding: 14px 16px 18px;
+    }
+
+    .news-card-body .tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--dark-blue);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .news-card-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .news-card-body p {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    .news-card-body .card-date {
+      font-size: 11px;
+      color: #999;
+      margin-top: 8px;
+    }
+
+    /* "View All News" button */
+    .view-all-btn {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px solid var(--blue);
+      border-radius: 4px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .view-all-btn:hover {
+      background: var(--blue);
+      color: white;
+    }
+
+    /* ==========================================================
+       📅 EVENTS SIDEBAR
+       Right column: upcoming school events.
+       ========================================================== */
+    .events-sidebar {
+      background: white;
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      align-self: start; /* don't stretch to match news height */
+    }
+
+    /* One event row */
+    .event-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .event-row:last-child {
+      border-bottom: none;
+    }
+
+    /* The little date box (month + day) */
+    .event-cal {
+      min-width: 52px;
+      background: var(--blue);
+      color: white;
+      border-radius: 6px;
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .event-cal .e-month {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .event-cal .e-day {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* Event title and subtitle */
+    .event-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .event-info p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* Category tag on events */
+    .event-info .ev-tag {
+      font-size: 10px;
+      background: #e8edf8;
+      color: var(--blue);
+      border-radius: 3px;
+      padding: 2px 6px;
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================
+       🟦 VISION / MISSION BANNER
+       Full-width blue section with mission statement.
+       ========================================================== */
+    .vision-banner {
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      padding: 52px 24px;
+    }
+
+    .vision-banner h2 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .vision-banner p {
+      font-size: 16px;
+      max-width: 720px;
+      margin: 0 auto 24px;
+      line-height: 1.8;
+      opacity: 0.92;
+    }
+
+    .vision-banner a {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark-blue);
+      padding: 12px 32px;
+      font-weight: 700;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* ==========================================================
+       📊 STATS ROW
+       Three numbers showcasing BSD's scale.
+       ========================================================== */
+    .stats-row {
+      background: #e8edf5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      padding: 32px 20px;
+      border-right: 1px solid #ccd4e8;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item .big-num {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .stat-item .stat-label {
+      font-size: 13px;
+      color: var(--text-mid);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================
+       🔻 FOOTER
+       Site links, contact info, social media.
+       ========================================================== */
+    footer {
+      background: #001540;
+      color: #aaa;
+      padding: 40px 24px 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+      max-width: 1140px;
+      margin: 0 auto 32px;
+    }
+
+    footer h3 {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 8px;
+    }
+
+    footer ul li a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    footer ul li a:hover {
+      color: var(--gold);
+    }
+
+    /* Footer contact block */
+    .footer-contact p {
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* Social icons row */
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-icons a {
+      background: #002878;
+      color: white;
+      border-radius: 4px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+    }
+
+    /* Bottom bar of the footer */
+    .footer-bottom {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      border-top: 1px solid #0a2060;
+      padding-top: 20px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================
+       📱 MOBILE / RESPONSIVE STYLES
+       When screen is small (phone), things stack vertically.
+       ========================================================== */
+    @media (max-width: 768px) {
+
+      /* Show the hamburger ☰ button */
+      #hamburger { display: block; }
+
+      /* Hide the nav by default on small screens */
+      #nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      /* When "open" class is added by JS, show the nav */
+      #nav-menu.open {
+        display: flex;
+      }
+
+      /* Stack content columns */
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      /* Stack news into one column */
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Smaller hero on phones */
+      .slide {
+        height: 280px;
+      }
+
+      .slide-overlay h2 {
+        font-size: 20px;
+      }
+
+      .header-search {
+        display: none; /* hide search bar on small screens */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       1️⃣  UTILITY BAR — thin top bar with quick staff links
+  ============================================================ -->
+  <div class="utility-bar">
+    <a href="#">Staff</a>
+    <span class="sep">|</span>
+    <a href="#">PowerSchool</a>
+    <span class="sep">|</span>
+    <a href="#">Office 365</a>
+    <span class="sep">|</span>
+    <a href="#">Help Desk</a>
+    <span class="sep">|</span>
+    <a href="#">Contact Us</a>
+  </div>
+
+
+  <!-- ============================================================
+       2️⃣  HEADER — Logo, school name, search bar
+  ============================================================ -->
+  <header>
+    <div class="header-brand">
+      <!--
+        This loads the BSD logo image directly from their server.
+        The "alt" text shows if the image can't load.
+      -->
+      <img
+        src="https://media.bsd.ca/media/Default/Images/bsd-logo-white.png"
+        alt="BSD Logo"
+        onerror="this.style.display='none'; this.nextSibling.style.display='flex';"
+      />
+      <!-- Fallback if image doesn't load: emoji version -->
+      <div style="display:none; background:#001f5c; border-radius:8px; width:60px; height:60px; align-items:center; justify-content:center; font-size:28px; color:white;">🏫</div>
+
+      <div class="brand-text">
+        <h1>Brandon School Division</h1>
+        <p>Accepting the Challenge · Inspiring the Future</p>
+      </div>
+    </div>
+
+    <!-- Hamburger button — only visible on small screens -->
+    <button id="hamburger" onclick="toggleMenu()">☰ Menu</button>
+
+    <!-- Search bar -->
+    <div class="header-search">
+      <input type="text" placeholder="Search bsd.ca..." />
+      <button>🔍</button>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       3️⃣  NAVIGATION BAR — main menu links
+  ============================================================ -->
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Programs &amp; Initiatives</a></li>
+      <li><a href="#">Schools</a></li>
+      <li><a href="#">Students &amp; Parents</a></li>
+      <li><a href="#">Staff</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">News</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ============================================================
+       4️⃣  HERO SLIDESHOW — rotating banner images
+  ============================================================ -->
+  <section class="hero-wrapper">
+
+    <!-- LEFT arrow button -->
+    <button class="slide-arrow" id="prev-btn" onclick="changeSlide(-1)">&#8249;</button>
+
+    <!-- SLIDE 1: Graduation -->
+    <div class="slide active">
+      <!--
+        Real free-to-use image from Unsplash.
+        We use object-fit:cover in CSS so it fills nicely.
+      -->
+      <img
+        class="slide-img"
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80"
+        alt="Graduation ceremony"
+      />
+      <div class="slide-overlay">
+        <h2>Congratulations, Class of 2026!</h2>
+        <p>High school graduation ceremonies are now underway across all BSD schools. We are so proud of our graduates!</p>
+        <a href="#">View Graduation Details</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Students Learning -->
+    <div class="slide">
+      <img
+        class="slide-img"
+        src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=1400&q=80"
+        alt="Students learning in class"
+      />
+      <div class="slide-overlay">
+        <h2>Every Student. Every Day.</h2>
+        <p>The Brandon School Division supports the intellectual, social, emotional, and physical growth of every learner.</p>
+        <a href="#">Our Vision &amp; Mission</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: School Board Elections -->
+    <div class="slide">
+      <img
+        class="slide-img"
+        src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=1400&q=80"
+        alt="Community voting"
+      />
+      <div class="slide-overlay">
+        <h2>2026 School Board Elections — October 28</h2>
+        <p>Voting day is October 28, 2026. Information meetings are being held this spring for prospective candidates.</p>
+        <a href="#">Learn More</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Indigenous Education -->
+    <div class="slide">
+      <img
+        class="slide-img"
+        src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=1400&q=80"
+        alt="Students in diverse classroom"
+      />
+      <div class="slide-overlay">
+        <h2>National Indigenous Peoples Day</h2>
+        <p>BSD schools celebrated with storytelling, cultural activities, and community gatherings on June 21, 2026.</p>
+        <a href="#">Read the Story</a>
+      </div>
+    </div>
+
+    <!-- RIGHT arrow button -->
+    <button class="slide-arrow" id="next-btn" onclick="changeSlide(1)">&#8250;</button>
+
+  </section>
+
+  <!-- Slideshow dots (one per slide) -->
+  <div class="slide-dots" id="dots-container">
+    <!-- These dots are created automatically by JavaScript below -->
+  </div>
+
+
+  <!-- ============================================================
+       5️⃣  QUICK LINKS — shortcut buttons row
+  ============================================================ -->
+  <div class="quick-links">
+    <a class="ql-item" href="#">
+      <span class="icon">📝</span>
+      <span>Admission &amp;<br/>Registration</span>
+    </a>
+    <a class="ql-item" href="#">
+      <span class="icon">📍</span>
+      <span>School<br/>Locator</span>
+    </a>
+    <a class="ql-item" href="#">
+      <span class="icon">💻</span>
+      <span>PowerSchool<br/>Portal</span>
+    </a>
+    <a class="ql-item" href="#">
+      <span class="icon">📅</span>
+      <span>School<br/>Calendar</span>
+    </a>
+    <a class="ql-item" href="#">
+      <span class="icon">🚌</span>
+      <span>Student<br/>Transportation</span>
+    </a>
+    <a class="ql-item" href="#">
+      <span class="icon">💼</span>
+      <span>Employment<br/>Opportunities</span>
+    </a>
+  </div>
+
+
+  <!-- ============================================================
+       6️⃣  MAIN CONTENT AREA — News + Events side by side
+  ============================================================ -->
+  <div class="main-content">
+
+    <!-- LEFT COLUMN: News -->
+    <section>
+      <p class="section-title">Featured News</p>
+
+      <div class="news-grid">
+
+        <!-- News Card 1 -->
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1601933470096-0e34634ffcde?w=600&q=80"
+            alt="Graduation"
+          />
+          <div class="news-card-body">
+            <span class="tag">Graduation</span>
+            <h3>2026 Graduation Ceremonies — All Dates &amp; Venues</h3>
+            <p>Crocus Plains, Vincent Massey, Prairie Hope, and Neelin graduations are all scheduled this month!</p>
+            <p class="card-date">📅 June 24, 2026</p>
+          </div>
+        </div>
+
+        <!-- News Card 2 -->
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80"
+            alt="Children reading"
+          />
+          <div class="news-card-body">
+            <span class="tag">Literacy</span>
+            <h3>Catch a Reading Rainbow at the Book Fair</h3>
+            <p>Students across BSD schools celebrated reading during our annual book fair with special author visits.</p>
+            <p class="card-date">📅 June 15, 2026</p>
+          </div>
+        </div>
+
+        <!-- News Card 3 -->
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600&q=80"
+            alt="School board meeting"
+          />
+          <div class="news-card-body">
+            <span class="tag">Administration</span>
+            <h3>Assistant Superintendent Announcement</h3>
+            <p>Brandon School Division is pleased to announce the appointment of the Division's new Assistant Superintendent.</p>
+            <p class="card-date">📅 June 10, 2026</p>
+          </div>
+        </div>
+
+        <!-- News Card 4 -->
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=600&q=80"
+            alt="Vote election"
+          />
+          <div class="news-card-body">
+            <span class="tag">Elections</span>
+            <h3>2026 School Board Elections — October 28, 2026</h3>
+            <p>Information meetings for those interested in becoming school board trustees are being held this spring.</p>
+            <p class="card-date">📅 June 1, 2026</p>
+          </div>
+        </div>
+
+      </div><!-- end .news-grid -->
+
+      <a class="view-all-btn" href="#">View All News →</a>
+    </section>
+
+
+    <!-- RIGHT COLUMN: Events Sidebar -->
+    <aside class="events-sidebar">
+      <p class="section-title">Upcoming Events</p>
+
+      <!-- One event row per event -->
+      <div class="event-row">
+        <div class="event-cal">
+          <div class="e-month">Jun</div>
+          <div class="e-day">29</div>
+        </div>
+        <div class="event-info">
+          <h4>Last Day of Classes</h4>
+          <p>All Day</p>
+          <span class="ev-tag">School Event</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div class="event-cal">
+          <div class="e-month">Jun</div>
+          <div class="e-day">30</div>
+        </div>
+        <div class="event-info">
+          <h4>Administration Day (K–12)</h4>
+          <p>All Day · No Classes</p>
+          <span class="ev-tag">Administration</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div class="event-cal" style="background:#b8860b;">
+          <div class="e-month">Jul</div>
+          <div class="e-day">1</div>
+        </div>
+        <div class="event-info">
+          <h4>Canada Day 🍁</h4>
+          <p>Statutory Holiday · Schools Closed</p>
+          <span class="ev-tag">Holiday</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div class="event-cal">
+          <div class="e-month">Aug</div>
+          <div class="e-day">25</div>
+        </div>
+        <div class="event-info">
+          <h4>Administration Day</h4>
+          <p>All Day</p>
+          <span class="ev-tag">Administration</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div class="event-cal">
+          <div class="e-month">Sep</div>
+          <div class="e-day">3</div>
+        </div>
+        <div class="event-info">
+          <h4>First Day of School 2026–27</h4>
+          <p>Welcome back!</p>
+          <span class="ev-tag">School Event</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div class="event-cal">
+          <div class="e-month">Oct</div>
+          <div class="e-day">28</div>
+        </div>
+        <div class="event-info">
+          <h4>School Board Elections</h4>
+          <p>Voting Day</p>
+          <span class="ev-tag">Elections</span>
+        </div>
+      </div>
+
+      <a class="view-all-btn" href="#" style="margin-top:16px;">View All Events →</a>
+    </aside>
+
+  </div><!-- end .main-content -->
+
+
+  <!-- ============================================================
+       7️⃣  STATS ROW — key numbers about BSD
+  ============================================================ -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="big-num">24</div>
+      <div class="stat-label">Schools in the Division</div>
+    </div>
+    <div class="stat-item">
+      <div class="big-num">10,000+</div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+    <div class="stat-item">
+      <div class="big-num">1,800+</div>
+      <div class="stat-label">Staff Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="big-num">1959</div>
+      <div class="stat-label">Year Established</div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       8️⃣  VISION & MISSION BANNER
+  ============================================================ -->
+  <section class="vision-banner">
+    <h2>Our Vision &amp; Mission</h2>
+    <p>
+      The Brandon School Division strives to enable each student to achieve maximum
+      intellectual, emotional, social, and physical growth. We accomplish this through
+      the provision of programs and services which facilitate the development of students
+      as healthy, contributing members of society.
+    </p>
+    <a href="#">Learn More</a>
+  </section>
+
+
+  <!-- ============================================================
+       9️⃣  FOOTER — site links, contact, social media
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+
+      <div>
+        <h3>About BSD</h3>
+        <ul>
+          <li><a href="#">Board of Trustees</a></li>
+          <li><a href="#">Administration</a></li>
+          <li><a href="#">Policies &amp; Procedures</a></li>
+          <li><a href="#">Continuous Improvement</a></li>
+          <li><a href="#">Tenders &amp; Bids</a></li>
+          <li><a href="#">Annual Reports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Students &amp; Parents</h3>
+        <ul>
+          <li><a href="#">Admission &amp; Registration</a></li>
+          <li><a href="#">School of Choice</a></li>
+          <li><a href="#">Find a School</a></li>
+          <li><a href="#">Student Transportation</a></li>
+          <li><a href="#">PowerSchool Parent Portal</a></li>
+          <li><a href="#">Supply Lists</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Programs</h3>
+        <ul>
+          <li><a href="#">French Immersion</a></li>
+          <li><a href="#">Indigenous Education</a></li>
+          <li><a href="#">Special Education</a></li>
+          <li><a href="#">Athletics</a></li>
+          <li><a href="#">Band &amp; Music</a></li>
+          <li><a href="#">School Nutrition Plan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>
+          📍 1031 – 6th Street<br/>
+          Brandon, MB R7A 4K5<br/><br/>
+          📞 (204) 729-3100<br/>
+          ✉️ <a href="mailto:info@bsd.ca" style="color:#aaa;">info@bsd.ca</a>
+        </p>
+        <!-- Social media icons -->
+        <div class="social-icons">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Twitter/X">𝕏</a>
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Brandon School Division · 1031 – 6th Street, Brandon, MB R7A 4K5 · (204) 729-3100
+      <br/>
+      <a href="#" style="color:#555; text-decoration:none;">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#" style="color:#555; text-decoration:none;">Accessibility</a> &nbsp;|&nbsp;
+      <a href="#" style="color:#555; text-decoration:none;">Google Translate</a>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       ⚙️  JAVASCRIPT — makes the slideshow and menu work
+  ============================================================ -->
+  <script>
+
+    // ============================================================
+    // 🍔 HAMBURGER MENU TOGGLE
+    // When the ☰ button is clicked, show or hide the nav menu.
+    // classList.toggle adds a class if it's missing, removes if present.
+    // ============================================================
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('open');
+    }
+
+
+    // ============================================================
+    // 🖼️ SLIDESHOW LOGIC
+    // ============================================================
+
+    // Step 1: Find all slides and count them
+    var slides = document.querySelectorAll('.slide');
+    var totalSlides = slides.length;
+    var currentIndex = 0; // start at slide 0 (first one)
+
+    // Step 2: Create dot buttons automatically (one per slide)
+    var dotsContainer = document.getElementById('dots-container');
+    for (var i = 0; i < totalSlides; i++) {
+      var dot = document.createElement('button'); // make a <button>
+      dot.className = 'dot';
+      if (i === 0) dot.classList.add('active');   // first dot is active
+
+      // When a dot is clicked, go to that slide
+      // We use a trick here: we wrap i in a function so it remembers the right number
+      dot.addEventListener('click', (function(index) {
+        return function() { goToSlide(index); };
+      })(i));
+
+      dotsContainer.appendChild(dot); // add the dot to the page
+    }
+
+    // Step 3: Function to show a specific slide
+    function goToSlide(n) {
+      // Remove "active" from current slide and dot
+      slides[currentIndex].classList.remove('active');
+      dotsContainer.children[currentIndex].classList.remove('active');
+
+      // Update currentIndex (wrap around if needed)
+      currentIndex = (n + totalSlides) % totalSlides;
+      // The % (modulo) operator wraps: if n=4 and totalSlides=4, it becomes 0
+
+      // Add "active" to new slide and dot
+      slides[currentIndex].classList.add('active');
+      dotsContainer.children[currentIndex].classList.add('active');
+    }
+
+    // Step 4: Arrow buttons call changeSlide with +1 or -1
+    function changeSlide(direction) {
+      goToSlide(currentIndex + direction);
+    }
+
+    // Step 5: Auto-advance every 5 seconds
+    setInterval(function() {
+      goToSlide(currentIndex + 1);
+    }, 5000);
+
+  </script>
+
+</body>
+</html>
